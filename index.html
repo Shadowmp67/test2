@@ -1,0 +1,198 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jixys Pokémon GO+</title>
+    
+    <!-- PWA / Mobile Meta Tags -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-title" content="Jixys GO+">
+    <link rel="apple-touch-icon" href="assets/img/Qf2SJGpLxd9eu4CLWRrh2tfmmkncg7TQ2RNr44tWO07EBfhfMs4CHlizioym11Vb6RmfIWCNz6FNsOgHj_5dMA_s96">
+
+    <script src="assets/js/resource"></script>
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+        body {
+            background-color: #000;
+            color: #fff;
+            overflow: hidden;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+        .ios-prompt {
+            background: rgba(30, 30, 30, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .app-icon-img {
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+        }
+        /* Custom Loading Spinner */
+        .spinner {
+            border: 3px solid rgba(255, 255, 255, 0.1);
+            border-top: 3px solid #fff;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="h-screen flex flex-col items-center justify-center p-6 select-none">
+
+    <!-- Main Landing View -->
+    <div id="main-view" class="text-center animate-fade">
+        <h1 class="text-2xl md:text-3xl font-light tracking-widest mb-12 uppercase">
+            Download the app by pressing
+        </h1>
+        
+        <button onclick="showInstallPrompt()" class="group relative inline-flex items-center justify-center p-0.5 mb-2 mr-2 overflow-hidden text-sm font-medium rounded-full bg-white text-black px-10 py-4 hover:bg-gray-200 transition-all duration-300 active:scale-95">
+            <span class="text-lg font-semibold tracking-tight">ADD TO HOME SCREEN</span>
+        </button>
+    </div>
+
+    <!-- Simulated App View (Hidden initially) -->
+    <div id="app-view" class="hidden fixed inset-0 bg-black flex flex-col items-center justify-center animate-fade">
+        <!-- Script Status Indicator -->
+        <div id="script-loader" class="flex flex-col items-center">
+            <div class="spinner mb-4"></div>
+            <p class="text-gray-400 text-sm tracking-widest uppercase animate-pulse">Initializing System...</p>
+        </div>
+
+        <!-- Final App Content (Hidden until script "completes") -->
+        <div id="app-content" class="hidden flex flex-col items-center animate-fade">
+            <div class="w-24 h-24 bg-white rounded-[22%] mb-6 flex items-center justify-center shadow-2xl overflow-hidden">
+                <img src="assets/img/Qf2SJGpLxd9eu4CLWRrh2tfmmkncg7TQ2RNr44tWO07EBfhfMs4CHlizioym11Vb6RmfIWCNz6FNsOgHj_5dMA_s96" alt="Icon" class="app-icon-img">
+            </div>
+            <h2 class="text-xl font-medium mb-2">Jixys Pokémon GO+</h2>
+            <p class="text-green-500 text-sm font-bold tracking-widest uppercase">System Active</p>
+            
+            <button onclick="location.reload()" class="mt-12 text-xs text-gray-500 hover:text-white transition-colors">
+                EXIT SESSION
+            </button>
+        </div>
+    </div>
+
+    <!-- Custom Installation Instructions -->
+    <div id="install-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden transition-opacity duration-300 opacity-0 flex items-end">
+        <div class="ios-prompt w-full rounded-t-[2.5rem] p-8 pb-12 translate-y-full transition-transform duration-500">
+            <div class="w-12 h-1.5 bg-gray-600 rounded-full mx-auto mb-8"></div>
+            
+            <div class="flex items-center mb-8">
+                <div class="w-16 h-16 bg-white rounded-2xl flex items-center justify-center mr-4 overflow-hidden">
+                    <img src="assets/img/Qf2SJGpLxd9eu4CLWRrh2tfmmkncg7TQ2RNr44tWO07EBfhfMs4CHlizioym11Vb6RmfIWCNz6FNsOgHj_5dMA_s96" alt="Icon" class="app-icon-img">
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold">Jixys Pokémon GO+</h3>
+                    <p class="text-gray-400 text-sm">Add to home screen for the full experience</p>
+                </div>
+            </div>
+
+            <div class="space-y-6 text-sm">
+                <div class="flex items-center">
+                    <div class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center mr-3 font-bold">1</div>
+                    <p>Tap the share button <span class="mx-1 px-2 py-1 bg-gray-800 rounded">⎋</span> in your browser</p>
+                </div>
+                <div class="flex items-center">
+                    <div class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center mr-3 font-bold">2</div>
+                    <p>Scroll down and select <span class="font-bold text-white">"Add to Home Screen"</span></p>
+                </div>
+            </div>
+
+            <button onclick="simulateLaunch()" class="w-full mt-10 bg-white text-black font-bold py-4 rounded-2xl active:bg-gray-200">
+                DONE
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Mock print function from your snippet
+        function print() {}
+
+        // Mock read_ptr_at from your snippet
+        function read_ptr_at(val) {
+            console.log("Memory access simulation:", val);
+        }
+
+        function showInstallPrompt() {
+            const modal = document.getElementById('install-modal');
+            const sheet = modal.querySelector('.ios-prompt');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.add('opacity-100');
+                sheet.classList.remove('translate-y-full');
+            }, 10);
+        }
+
+        function hideInstallPrompt() {
+            const modal = document.getElementById('install-modal');
+            const sheet = modal.querySelector('.ios-prompt');
+            sheet.classList.add('translate-y-full');
+            modal.classList.remove('opacity-100');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 500);
+        }
+
+        async function simulateLaunch() {
+            hideInstallPrompt();
+            
+            // Wait for modal animation
+            await new Promise(r => setTimeout(r, 600));
+
+            // Hide landing and show app view
+            document.getElementById('main-view').classList.add('hidden');
+            document.getElementById('app-view').classList.remove('hidden');
+
+            // --- EXECUTE YOUR PROVIDED LOGIC ---
+            
+            // 1. Cookie check logic
+            if(document.cookie.indexOf('kex=0') >= 0) {
+                // In a real app, this would redirect. Here we just log for the simulation.
+                console.log("Redirecting to '.'");
+            } else {
+                document.cookie = 'kex=0';
+            }
+
+            // 2. Simulate Loading Scripts
+            const scripts = [
+                "common/exploit.js", "common/helpers.js", "common/malloc.js", 
+                "common/rop.js", "common/syscalls.js", "common/syscalls2.js", 
+                "mira/mira.js", "spoofer.js", "mira/c-code.js"
+            ];
+
+            console.log("Attempting to initialize system components...");
+            
+            // Simulate a brief delay for the "exploit" to run
+            setTimeout(() => {
+                // Final alert from your code
+                alert("You're all set!");
+                
+                // Final call from your code
+                read_ptr_at(0);
+
+                // Show the final App UI
+                document.getElementById('script-loader').classList.add('hidden');
+                document.getElementById('app-content').classList.remove('hidden');
+            }, 2000);
+        }
+
+        // Close modal on background click
+        document.getElementById('install-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'install-modal') hideInstallPrompt();
+        });
+    </script>
+
+</body></html>
